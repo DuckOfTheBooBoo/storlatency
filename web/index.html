@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storlatency</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="shell top-inner">
+<a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Storlatency</a>
+<span class="top-label">Storage diagnostics</span>
+<span class="mode"><i></i> Read-only</span>
+</div></header>
+<main class="shell">
+<section class="intro">
+<h1>Storage benchmark</h1>
+<p>Measure read throughput and latency across four workloads.</p>
+</section>
+<section class="controls" aria-label="Benchmark controls">
+<div class="target"><label for="drive">Target drive</label><div class="select-row"><select id="drive" disabled><option>Discovering drives…</option></select><button class="secondary refresh" id="refresh" type="button" title="Refresh drives" aria-label="Refresh drives">↻</button></div></div>
+<div class="run-control"><button id="all" type="button" disabled><span aria-hidden="true">▶</span> Run all tests</button></div>
+</section>
+<p id="drive-status" class="drive-status" role="status"></p>
+<section class="bench" aria-labelledby="results-title">
+<div class="section-head"><div><h2 id="results-title">Benchmark results</h2><p id="result-target" hidden></p></div><span id="run-status" class="status" role="status">Idle</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Workload</th><th scope="col">Read <small>MB/s</small></th><th scope="col">IOPS</th><th scope="col">Mean <small>ms</small></th><th scope="col">P99.9 <small>ms</small></th><th scope="col">Max <small>ms</small></th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p id="errors" class="notes" hidden></p>
+</section>
+<section class="chart-section" aria-labelledby="chart-title">
+<div class="section-head"><div><h2 id="chart-title">Read throughput</h2><p>MB/s over elapsed workload time</p></div><select id="series" aria-label="Chart workload"></select></div>
+<div class="plot"><canvas id="chart" role="img" aria-label="Read throughput over time"></canvas><span id="empty-chart">Throughput samples will appear during a run.</span></div>
+</section>
+<section class="history" aria-labelledby="history-title">
+<div class="section-head"><h2 id="history-title">Saved runs</h2><button class="secondary" id="current" type="button" hidden>Back to current</button></div>
+<div id="history"></div>
+<details id="evidence" hidden><summary>Diagnostic files</summary><ul id="files"></ul></details>
+</section>
+</main>
+</body>
+</html>
